@@ -615,12 +615,12 @@
       eyebrow: 'Firm milestone',
       title: '15+ years of excellence',
       image: 'assets/img/office-hero.jpg',
-      imageAlt: 'The LexPrime conference room in Manhattan.',
+      imageAlt: 'The LexPrime conference room.',
       html:
-        '<p>Since our founding in 2005, LexPrime Legal Group has established itself as a premier law firm in New York City. Over these 15+ years we have:</p>' +
+        '<p>Since our founding in 2005, LexPrime Legal Group has established itself as a premier law firm in Ghana. Over these 15+ years we have:</p>' +
         '<ul>' +
         '<li>Represented more than 5,000 clients</li>' +
-        '<li>Expanded from a single office to three locations across New York</li>' +
+        '<li>Expanded from a single office to three locations across Ghana</li>' +
         '<li>Grown our team from 3 to 25 legal professionals</li>' +
         '<li>Developed specialist expertise across six practice areas</li>' +
         '<li>Maintained an A+ rating with the Better Business Bureau</li>' +
@@ -717,7 +717,7 @@
       imageAlt: 'Detail of the LexPrime law library.',
       bookingArea: 'Real estate',
       html:
-        '<p>The New York property market rewards specialist knowledge. Our team handles both residential and commercial matters from contract to closing.</p>' +
+        '<p>The Ghanaian property market rewards specialist knowledge. Our team handles both residential and commercial matters from contract to closing.</p>' +
         '<p><strong>Services include</strong></p>' +
         '<ul>' +
         '<li>Purchases and sales, residential and commercial</li>' +

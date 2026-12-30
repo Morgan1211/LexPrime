@@ -1,6 +1,6 @@
 # LexPrime Legal Group — website
 
-A fast, dependency-free single-page site for a fictional New York law firm.
+A fast, dependency-free single-page site for a fictional Kasoa, Ghana law firm.
 No build step, no CDN calls, no framework: plain HTML, CSS and JavaScript.
 
 ```
