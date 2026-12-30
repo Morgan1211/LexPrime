@@ -6,6 +6,7 @@ No build step, no CDN calls, no framework: plain HTML, CSS and JavaScript.
 ```
 index.html              markup, metadata, inline SVG icon sprite
 assets/css/styles.css   design tokens, layout, components, themes
+assets/js/config.js     deployment settings (form endpoint, fallback email)
 assets/js/app.js        navigation, dialogs, carousel, form handling
 assets/img/*            optimised photography and portraits
 ```
@@ -26,7 +27,8 @@ GitHub Pages, S3, nginx…). No configuration is required.
 
 | What | Where |
 | --- | --- |
-| Firm details, contact info, office hours | `index.html` (topbar, contact section, footer) + the JSON-LD block in `<head>` |
+| Form endpoint, fallback email | `assets/js/config.js` |
+| Firm details, contact info, office hours | `index.html` (topbar, contact section, footer) + the JSON-LD block in `<head>`; keep `config.js` in sync |
 | Practice-area copy, attorney bios, stat details | `DETAILS` object in `assets/js/app.js` |
 | Colours, spacing, typography | CSS custom properties at the top of `styles.css` |
 | Photography | `assets/img/` — `-sm.jpg` variants feed the `srcset` on attorney cards |
@@ -45,18 +47,28 @@ with the whole submission pre-filled, and the UI confirms that this happened.
 Nothing is silently discarded and the site never claims a message was delivered
 when it wasn't.
 
-**To receive submissions server-side**, set:
+**To receive submissions server-side**, set `formEndpoint` in
+`assets/js/config.js` — the only file you need to touch:
 
 ```js
-var CONFIG = {
-  endpoint: 'https://formspree.io/f/your-id', // any JSON POST endpoint
-  email: 'info@lexprimelegal.com',
-  // ...
+window.LEXPRIME_CONFIG = {
+  // https:// URL or a same-origin path such as '/api/inquiries'
+  formEndpoint: 'https://formspree.io/f/your-id',
+  fallbackEmail: 'acherstella@gmail.com',
+  phone: '+233556413778',
+  address: 'Kasoa Ofaakor, Jei-River, CX-209 3146, Ghana',
+  requestTimeout: 12000
 };
 ```
 
-The endpoint receives `application/json`. Requests time out after 12 seconds;
-non-2xx responses show an inline error plus a toast, and the form stays filled in.
+An `https://` URL or a same-origin path is accepted; anything else is ignored
+with a console warning and the email fallback stays active. Requests are sent as
+`application/json` and time out after 12 seconds; non-2xx responses show an
+inline error plus a toast, and the form stays filled in.
+
+`fallbackEmail` is used whenever the endpoint is unset or a submission fails.
+`phone` and `address` feed the call CTA and calendar files — keep them in sync
+with the visible contact details in `index.html`.
 
 Inquiry payload:
 
@@ -97,9 +109,9 @@ Consultation payload: same envelope with `"type": "consultation"` and
 
 ## Before launch
 
-1. Replace the placeholder phone number, email and address.
-2. Set `CONFIG.endpoint` (or delete the mention of a reply "within one business
-   day" if mailto-only is intended).
+1. Keep the address, phone and email in `index.html` and `config.js` in sync when they change.
+2. Set `formEndpoint` in `assets/js/config.js` (or remove the promise of a reply
+   "within one business day" if mailto-only is intended).
 3. Swap the placeholder images for real photography with signed releases.
 4. Update `og:image` to an absolute URL on your domain.
 5. Add real social profiles and privacy/terms pages if the firm requires them.
