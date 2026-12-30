@@ -7,15 +7,42 @@
   'use strict';
 
   /* ---------------------------------------------------------------- config */
-  var CONFIG = {
-    // Optional JSON POST endpoint (Formspree, Basin, your own API…).
-    // When empty the forms fall back to a prefilled email draft, so nothing
-    // is silently swallowed. See README.md for the expected payload.
-    endpoint: '',
+  // Values live in assets/js/config.js so the deployment settings stay in one
+  // obvious place. Anything missing or invalid falls back to safe defaults.
+  var CONFIG_DEFAULTS = {
     email: 'info@lexprimelegal.com',
     phone: '0556413778',
     address: '123 Park Avenue, Suite 500, New York, NY 10017',
     requestTimeout: 12000
+  };
+
+  var suppliedConfig = window.LEXPRIME_CONFIG && typeof window.LEXPRIME_CONFIG === 'object'
+    ? window.LEXPRIME_CONFIG
+    : {};
+
+  function normalizeEndpoint(value) {
+    var endpoint = String(value == null ? '' : value).trim();
+    if (!endpoint) return '';
+    if (endpoint.charAt(0) === '/' || /^https:\/\//i.test(endpoint)) return endpoint;
+
+    if (window.console && typeof console.warn === 'function') {
+      console.warn('[LexPrime] formEndpoint must be an https:// URL or a same-origin path ' +
+        '(got "' + endpoint + '"). Falling back to email drafts.');
+    }
+    return '';
+  }
+
+  function positiveNumber(value, fallback) {
+    var parsed = Number(value);
+    return isFinite(parsed) && parsed > 0 ? parsed : fallback;
+  }
+
+  var CONFIG = {
+    endpoint: normalizeEndpoint(suppliedConfig.formEndpoint),
+    email: String(suppliedConfig.fallbackEmail || CONFIG_DEFAULTS.email).trim(),
+    phone: String(suppliedConfig.phone || CONFIG_DEFAULTS.phone).replace(/[^\d+]/g, ''),
+    address: String(suppliedConfig.address || CONFIG_DEFAULTS.address).trim(),
+    requestTimeout: positiveNumber(suppliedConfig.requestTimeout, CONFIG_DEFAULTS.requestTimeout)
   };
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1344,8 +1371,9 @@
         : 'Thank you — a member of our team will confirm your appointment within one business day.';
     }
 
-    var successHeading = $('h3', bookingSuccess);
+    var successHeading = $('#bookingSuccessTitle', bookingSuccess);
     if (successHeading) {
+      successHeading.textContent = via === 'email' ? 'Request prepared' : 'Request received';
       successHeading.setAttribute('tabindex', '-1');
       setTimeout(function () { successHeading.focus({ preventScroll: true }); }, 60);
     }
@@ -1567,9 +1595,10 @@
           var panel = document.createElement('div');
           panel.className = 'booking-success';
 
+          var delivered = result.via !== 'email';
           panel.innerHTML =
             '<div class="success-mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>' +
-            '<h3>Message prepared</h3>' +
+            '<h3>' + (delivered ? 'Message sent' : 'Message prepared') + '</h3>' +
             '<p>' + (result.via === 'email'
               ? 'Your email app should open with the message ready to send. If it did not open, email us directly at ' + escapeHtml(CONFIG.email) + '.'
               : 'Thank you — we\u2019ve received your inquiry and will reply within one business day.') +
