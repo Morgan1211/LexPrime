@@ -5,9 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Allow only one concurrent deployment, without cancelling in-progress runs.
+# One static site, one deployment pipeline. A dedicated group keeps this run from
+# serialising against any other workflow in the repository.
 concurrency:
-  group: pages
+  group: pages-deploy
   cancel-in-progress: false
 
 permissions:
@@ -30,31 +31,14 @@ jobs:
           mkdir -p _site
           cp -R index.html assets .nojekyll _site/
 
-      - name: Check Pages source
-        id: source
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          # Branch builds and Actions deployments cannot coexist: if the repo is
-          # still set to "Deploy from a branch", skip rather than fail noisily.
-          build_type=$(gh api "repos/${{ github.repository }}/pages" --jq '.build_type' 2>/dev/null || echo unknown)
-          echo "Pages build type: $build_type"
-          if [ "$build_type" != "workflow" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Pages source::Set Settings → Pages → Source to 'GitHub Actions', then re-run this workflow."
-          fi
-
       - name: Configure Pages
-        if: steps.source.outputs.skip != 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        if: steps.source.outputs.skip != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       - name: Deploy to GitHub Pages
-        if: steps.source.outputs.skip != 'true'
         id: deployment
         uses: actions/deploy-pages@v4
