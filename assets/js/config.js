@@ -14,18 +14,21 @@ window.LEXPRIME_CONFIG = {
    *
    * Leave empty ('') to fall back to a pre-filled email draft.
    * Plain http:// URLs are rejected; use https or a same-origin path.
+   *
+   * Note: a static host (GitHub Pages, S3, plain Netlify) cannot receive POST
+   * requests. Use a form service or an API you control.
    */
   formEndpoint: '',
 
   /** Used for the email fallback and every "email us" link. */
-  fallbackEmail: 'info@lexprimelegal.com',
+  fallbackEmail: 'acherstella@gmail.com',
 
   /**
    * Used for the phone CTA and for the calendar (.ics) location.
    * Keep these two values in sync with the contact details in index.html.
    */
-  phone: '0556413778',
-  address: '123 Park Avenue, Suite 500, New York, NY 10017',
+  phone: '+233556413778',
+  address: 'Kasoa Ofaakor, Jei-River, CX-209 3146, Ghana',
 
   /** Abort a form submission after this many milliseconds. */
   requestTimeout: 12000

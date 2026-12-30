@@ -54,9 +54,9 @@ when it wasn't.
 window.LEXPRIME_CONFIG = {
   // https:// URL or a same-origin path such as '/api/inquiries'
   formEndpoint: 'https://formspree.io/f/your-id',
-  fallbackEmail: 'info@lexprimelegal.com',
-  phone: '0556413778',
-  address: '123 Park Avenue, Suite 500, New York, NY 10017',
+  fallbackEmail: 'acherstella@gmail.com',
+  phone: '+233556413778',
+  address: 'Kasoa Ofaakor, Jei-River, CX-209 3146, Ghana',
   requestTimeout: 12000
 };
 ```
@@ -109,7 +109,7 @@ Consultation payload: same envelope with `"type": "consultation"` and
 
 ## Before launch
 
-1. Replace the placeholder phone number, email and address.
+1. Keep the address, phone and email in `index.html` and `config.js` in sync when they change.
 2. Set `formEndpoint` in `assets/js/config.js` (or remove the promise of a reply
    "within one business day" if mailto-only is intended).
 3. Swap the placeholder images for real photography with signed releases.

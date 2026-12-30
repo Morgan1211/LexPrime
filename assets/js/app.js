@@ -10,9 +10,9 @@
   // Values live in assets/js/config.js so the deployment settings stay in one
   // obvious place. Anything missing or invalid falls back to safe defaults.
   var CONFIG_DEFAULTS = {
-    email: 'info@lexprimelegal.com',
-    phone: '0556413778',
-    address: '123 Park Avenue, Suite 500, New York, NY 10017',
+    email: 'acherstella@gmail.com',
+    phone: '+233556413778',
+    address: 'Kasoa Ofaakor, Jei-River, CX-209 3146, Ghana',
     requestTimeout: 12000
   };
 
